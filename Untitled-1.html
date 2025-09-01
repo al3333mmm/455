@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your IP & Location</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: #000;      /* black background */
+      color: #fff;           /* white text */
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+    .wrap {
+      min-height: 100%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 24px;
+    }
+    .card {
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 24px 28px;
+      max-width: 720px;
+      width: 100%;
+      box-shadow: 0 0 40px rgba(255,255,255,0.06) inset, 0 10px 40px rgba(0,0,0,0.5);
+    }
+    h1 { margin: 0 0 12px; font-size: 28px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .big { font-size: 20px; }
+    .muted { opacity: 0.8; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Your Connection Info</h1>
+      <p class="big mono" id="ip">IP: ...</p>
+      <p class="mono" id="loc">Location: ...</p>
+      <p class="muted">* Location is approximate based on your IP address.</p>
+    </div>
+  </div>
+
+  <script>
+    async function showInfo() {
+      try {
+        // Free API to get IP and location
+        const res = await fetch('https://ipapi.co/json/');
+        const data = await res.json();
+
+        document.getElementById('ip').textContent = `IP: ${data.ip}`;
+        
+        const locParts = [data.city, data.region, data.country_name].filter(Boolean).join(', ');
+        document.getElementById('loc').textContent = `Location: ${locParts}`;
+      } catch (e) {
+        document.getElementById('ip').textContent = 'IP: Not available';
+        document.getElementById('loc').textContent = 'Location: Not available';
+      }
+    }
+    showInfo();
+  </script>
+</body>
+</html>
